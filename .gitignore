@@ -1,0 +1,24 @@
+# Downloaded corpus artifacts (never check large binaries into git)
+*.iso
+corpus/
+
+# Python (used by verify_corpus.py)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code local overrides
+.claude/settings.local.json
+.claude/.credentials.json
