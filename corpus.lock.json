@@ -7,24 +7,30 @@
       "title": "Big Buck Bunny",
       "media": "Blu-ray",
       "license": "CC-BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
       "attribution": "(c) copyright 2008, Blender Foundation / www.bigbuckbunny.org",
       "source_page": "https://peach.blender.org/",
-      "url": "TODO: pin a versioned, durable download URL that serves the exact .iso byte stream tested against. Prefer a Blender-hosted URL or an Internet Archive mirror; avoid third-party reuploads.",
-      "sha256": "TODO: paste the raw-byte SHA-256 of the downloaded .iso. Used by the Dockerfile to verify the download has not been tampered with or replaced.",
+      "ia_item": "https://archive.org/details/big_buck_bunny_202604",
+      "url": "https://archive.org/download/big_buck_bunny_202604/big_buck_bunny.iso",
+      "size_bytes": 8474263552,
+      "sha256": "9691de650fa1aa09a537409b34898e747d5267ac68216c292bdd0dbea513f649",
       "matrix256v1_expected": "652e8189d14d260ea73e0e8e08848a455139e110b0655c56dd0cf42886f1499d",
-      "matrix256v1_expected_provenance": "Recorded against a physical disc UDF mount in CORPUS.md entry 1. The loop-mounted ISO is expected to produce the same digest under the same view (UDF); if it diverges, update this field and document the divergence in CORPUS.md."
+      "matrix256v1_expected_provenance": "Recorded against a physical disc UDF mount in CORPUS.md entry 1 and reconfirmed against this ISO loop-mounted UDF on Linux 6.8 — the two views produce byte-identical matrix256v1 digests."
     },
     {
       "name": "sintel",
       "title": "Sintel",
       "media": "DVD-Video",
       "license": "CC-BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
       "attribution": "(c) copyright Blender Foundation / www.sintel.org",
       "source_page": "https://durian.blender.org/",
-      "url": "TODO: pin a versioned, durable download URL that serves the exact .iso byte stream tested against. Prefer a Blender-hosted URL or an Internet Archive mirror; avoid third-party reuploads.",
-      "sha256": "TODO: paste the raw-byte SHA-256 of the downloaded .iso. Used by the Dockerfile to verify the download has not been tampered with or replaced.",
+      "ia_item": "https://archive.org/details/sintel_20260427",
+      "url": "https://archive.org/download/sintel_20260427/sintel.iso",
+      "size_bytes": 3881467904,
+      "sha256": "7ea69a0215cdd7fff4acb48976677b2814a3d2e375b82b3288324bb356afe803",
       "matrix256v1_expected": "ee3ac7007f0854a3ea43cc0ecd5a9991df129aad7a6ee6e74f1d2fa5e984940d",
-      "matrix256v1_expected_provenance": "Recorded against a physical disc UDF mount in CORPUS.md entry 2. The loop-mounted ISO is expected to produce the same digest under the same view; if it diverges, update this field and document the divergence in CORPUS.md."
+      "matrix256v1_expected_provenance": "Recorded against a physical disc UDF mount in CORPUS.md entry 2 and reconfirmed against this ISO loop-mounted UDF on Linux 6.8 — the two views produce byte-identical matrix256v1 digests."
     }
   ]
 }
