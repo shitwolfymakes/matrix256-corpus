@@ -1,0 +1,45 @@
+# The Dockerfile only COPYs corpus.lock.json — everything else in the
+# repo is build-context noise. Keep the context tight to speed up
+# `docker build` and to avoid leaking dev artifacts (creds, caches)
+# into image layers.
+
+# VCS
+.git/
+.gitignore
+.gitattributes
+
+# CI config (not used at image-build time)
+.github/
+
+# Local dev tooling (the ia CLI venv lives here)
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentation (not needed to build the image)
+README.md
+
+# The Dockerfile itself is read by the daemon directly; listing it here
+# keeps it out of the COPY context if anyone ever adds COPY . .
+Dockerfile
+.dockerignore
+
+# Stray local builds (defensive — the .gitignore already keeps these
+# out of git, but Docker reads from the filesystem)
+*.iso
+corpus/
