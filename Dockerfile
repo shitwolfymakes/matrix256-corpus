@@ -61,6 +61,12 @@ LABEL org.opencontainers.image.title="matrix256-corpus" \
       org.opencontainers.image.licenses="CC-BY-3.0" \
       org.opencontainers.image.vendor="shitwolfymakes"
 
-COPY --from=fetch /corpus /corpus
+# One layer per artifact so each blob is independently
+# uploaded, cached, and pulled. A future re-rip of one ISO won't invalidate
+# the other's layer, and registry upload timeouts can't be triggered by a
+# single oversized 12 GB blob.
+COPY --from=fetch /corpus/corpus.lock.json /corpus/corpus.lock.json
+COPY --from=fetch /corpus/big_buck_bunny.iso /corpus/big_buck_bunny.iso
+COPY --from=fetch /corpus/sintel.iso /corpus/sintel.iso
 
 CMD ["/bin/sh", "-c", "ls -lh /corpus && cat /corpus/corpus.lock.json"]
