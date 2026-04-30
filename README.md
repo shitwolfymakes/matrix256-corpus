@@ -93,4 +93,4 @@ Per-ISO attribution is also embedded in `corpus.lock.json` and persists into the
 
 ## License
 
-The contents of this repository (Dockerfile, lock file, scripts, documentation) are released under the same license as the matrix256 spec. The bundled ISOs retain their original CC-BY 3.0 license; redistribution must preserve attribution.
+The contents of this repository (Dockerfile, lock file, scripts, documentation) are released under [CC-BY 4.0](LICENSE). The bundled ISOs retain their original upstream licenses; redistribution must preserve attribution.
