@@ -70,11 +70,15 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
 
       - name: Build and push
+        id: build
         uses: docker/build-push-action@bcafcacb16a39f128d818304e6c9c0c18556b85f # v7.1.0
         with:
           context: .
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # Registry-backed cache: the ~12 GB ISO layer exceeds GHA cache's
+          # 10 GB ceiling, so layers were never reused and every run re-fetched
+          # from Internet Archive. GHCR has no such ceiling.
+          cache-from: type=registry,ref=ghcr.io/shitwolfymakes/matrix256-corpus:buildcache
+          cache-to: type=registry,ref=ghcr.io/shitwolfymakes/matrix256-corpus:buildcache,mode=max,image-manifest=true,oci-mediatypes=true
