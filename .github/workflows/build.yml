@@ -13,6 +13,7 @@ jobs:
     permissions:
       contents: read
       packages: write
+      id-token: write  # cosign keyless signing via Sigstore OIDC
 
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -54,6 +55,10 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      - name: Install cosign
+        if: github.event_name != 'pull_request'
+        uses: sigstore/cosign-installer@cad07c2e89fa2edd6e2d7bab4c1aa38e53f76003 # v4.1.1
+
       - name: Compute image tags
         id: meta
         uses: docker/metadata-action@030e881283bb7a6894de51c315a6bfe6a94e05cf # v6.0.0
@@ -82,3 +87,21 @@ jobs:
           # from Internet Archive. GHCR has no such ceiling.
           cache-from: type=registry,ref=ghcr.io/shitwolfymakes/matrix256-corpus:buildcache
           cache-to: type=registry,ref=ghcr.io/shitwolfymakes/matrix256-corpus:buildcache,mode=max,image-manifest=true,oci-mediatypes=true
+
+      - name: Sign images with cosign (keyless)
+        if: github.event_name != 'pull_request'
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+          TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          # Keyless signing via Sigstore OIDC. The signature is bound to this
+          # workflow run and recorded in the Rekor transparency log; no
+          # private key is generated, stored, or rotated.
+          # Verify with:
+          #   cosign verify ghcr.io/shitwolfymakes/matrix256-corpus:<tag> \
+          #     --certificate-identity-regexp '^https://github.com/shitwolfymakes/matrix256-corpus/' \
+          #     --certificate-oidc-issuer https://token.actions.githubusercontent.com
+          echo "$TAGS" | sed 's/:[^:]*$//' | sort -u | while IFS= read -r image; do
+            echo "Signing ${image}@${DIGEST}"
+            cosign sign --yes "${image}@${DIGEST}"
+          done
