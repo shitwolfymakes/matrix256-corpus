@@ -1,5 +1,11 @@
 # matrix256-corpus
 
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
+[![Build](https://github.com/shitwolfymakes/matrix256-corpus/actions/workflows/build.yml/badge.svg)](https://github.com/shitwolfymakes/matrix256-corpus/actions/workflows/build.yml)
+[![Docker Pulls](https://img.shields.io/docker/pulls/shitwolfymakes/matrix256-corpus)](https://hub.docker.com/r/shitwolfymakes/matrix256-corpus)
+[![Docker Image Size](https://img.shields.io/docker/image-size/shitwolfymakes/matrix256-corpus/latest)](https://hub.docker.com/r/shitwolfymakes/matrix256-corpus)
+[![GHCR](https://img.shields.io/badge/ghcr.io-matrix256--corpus-2b3137?logo=github)](https://github.com/shitwolfymakes/matrix256-corpus/pkgs/container/matrix256-corpus)
+
 Open-content optical disc ISOs bundled as a Docker image, for **Tier 2 conformance testing** of [`matrix256v1`](https://github.com/shitwolfymakes/matrix256) implementations.
 
 The two ISOs (Big Buck Bunny on Blu-ray, Sintel on DVD-Video) together come to ~11.5 GB. Pulling them once into an OCI image, then caching the layers in a registry, lets every CI run for every language implementation skip an ~11.5 GB download and instead pull the bytes from a fast registry mirror. Source-of-record bytes live on the Internet Archive — the Blender Foundation project pages don't host the disc-image form, so the ISOs were ripped from physical pressings and uploaded under their original CC-BY 3.0 license. The IA URLs are pinned in [`corpus.lock.json`](corpus.lock.json).
